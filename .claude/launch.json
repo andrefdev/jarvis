@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ollama",
+      "runtimeExecutable": "C:\\Users\\andre\\AppData\\Local\\Programs\\Ollama\\ollama.exe",
+      "runtimeArgs": ["serve"],
+      "port": 11434
+    },
+    {
+      "name": "jarvis",
+      "runtimeExecutable": "C:\\Users\\andre\\AppData\\Local\\Microsoft\\WinGet\\Packages\\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe\\uv.exe",
+      "runtimeArgs": ["run", "python", "-m", "jarvis.main"],
+      "port": 0
+    },
+    {
+      "name": "bench",
+      "runtimeExecutable": "C:\\Users\\andre\\AppData\\Local\\Microsoft\\WinGet\\Packages\\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe\\uv.exe",
+      "runtimeArgs": ["run", "python", "scripts/bench.py"],
+      "port": 0
+    }
+  ]
+}

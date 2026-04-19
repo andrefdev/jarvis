@@ -1,0 +1,57 @@
+[project]
+name = "jarvis"
+version = "0.1.0"
+description = "Sprint 1 — Jarvis voice assistant for Windows (local-first prototype)"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+authors = [{ name = "Andre" }]
+dependencies = [
+    "sounddevice>=0.4.7",
+    "numpy>=1.26,<2.0",
+    "pvporcupine>=3.0.2",
+    "onnxruntime>=1.17",
+    "faster-whisper>=1.0.3",
+    "ollama>=0.3.3",
+    "edge-tts>=6.1.12",
+    "miniaudio>=1.61",
+    "silero-vad>=5.1",
+    "pycaw>=20240210",
+    "comtypes>=1.4.0",
+    "psutil>=5.9.8",
+    "rapidfuzz>=3.9.0",
+    "pydantic-settings>=2.3",
+    "python-dotenv>=1.0.1",
+    "structlog>=24.1.0",
+    "keyboard>=0.13.5",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+cloud = [
+    "anthropic>=0.40.0",
+    "deepgram-sdk>=3.7.0",
+    "elevenlabs>=1.5.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+jarvis = "jarvis.main:run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jarvis"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
